@@ -184,6 +184,8 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
 			}
 		}
 	} else if (fdwReason == DLL_PROCESS_DETACH) {
+
+		if (lpvReserved) return TRUE; /* Process has already exited, skip cleanup. */
 #ifdef _DEBUG
 		if (fh)
 		{
